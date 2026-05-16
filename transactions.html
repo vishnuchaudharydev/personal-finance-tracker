@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transactions | FinTrack</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { 
+      margin: 0; 
+      padding: 0; 
+      box-sizing: border-box; 
+      font-family: 'Poppins', sans-serif; 
+    }
+
+    body { 
+      background: #0f172a; 
+      color: white;
+      display: flex; 
+    }
+
+    .sidebar { 
+      width: 250px; 
+      height: 100vh; 
+      background: #111827; 
+      position: fixed; 
+      padding: 30px 20px; 
+    }
+
+    .logo { 
+      font-size: 28px; 
+      font-weight: 700; 
+      margin-bottom: 40px; 
+      color: #22c55e; 
+    }
+
+    .menu { 
+      list-style: none;
+     }
+
+    .menu li { 
+      padding: 15px; 
+      margin-bottom: 10px; 
+      border-radius: 12px; 
+      cursor: pointer; 
+      transition: 0.3s; 
+    }
+
+    .menu li:hover { 
+      background: #1e293b; 
+    }
+
+    .active { 
+      background: #22c55e !important; 
+      color: black; 
+      font-weight: 600; 
+    }
+
+    .main { 
+      margin-left: 250px; 
+      width: 100%; 
+      padding: 30px; 
+    }
+
+    .navbar { 
+      display: flex; 
+      justify-content: 
+      space-between; 
+      align-items: center; 
+      margin-bottom: 30px; 
+    }
+
+    .navbar h1 { 
+      font-size: 30px; 
+    }
+
+    .filters { 
+      display: flex; 
+      gap: 12px; 
+      margin-bottom: 24px; 
+      flex-wrap: wrap; 
+    }
+
+    .filters select, .filters input {
+      padding: 10px 14px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      color: white;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .table-box { 
+      background: #1e293b; 
+      border-radius: 20px; 
+      padding: 24px; 
+    }
+
+    table { 
+      width: 100%; 
+      border-collapse: collapse; 
+    }
+
+    th { 
+      text-align: left; 
+      color: #94a3b8; 
+      font-weight: 500; 
+      padding: 12px; 
+      border-bottom: 1px solid #334155; 
+      font-size: 14px; 
+    }
+
+    td { 
+      padding: 14px 12px; 
+      border-bottom: 1px solid #1e293b; 
+      font-size: 14px; 
+    }
+
+    tr:hover { 
+      background: #0f172a; 
+      border-radius: 10px; 
+    }
+
+    .badge { 
+      padding: 4px 12px; 
+      border-radius: 99px; 
+      font-size: 12px; 
+      font-weight: 500; 
+    }
+
+    .badge-income { 
+      background: #22c55e20; 
+      color: #22c55e; 
+    }
+
+    .badge-expense { 
+      background: #ef444420; 
+      color: #ef4444; 
+    }
+
+    .btn-edit { 
+      background: #f59e0b20; 
+      color: #f59e0b; 
+      border: none; 
+      padding: 6px 12px; 
+      border-radius: 8px; 
+      cursor: pointer; 
+      margin-right: 6px; 
+      font-size: 13px; 
+    }
+
+    .btn-delete { 
+      background: #ef444420; 
+      color: #ef4444; 
+      border: none; 
+      padding: 6px 12px; 
+      border-radius: 8px; 
+      cursor: pointer; 
+      font-size: 13px; 
+    }
+
+    .add-btn { 
+      position: fixed; 
+      right: 30px; 
+      bottom: 30px; 
+      width: 65px; 
+      height: 65px; 
+      border: none; border-radius: 50%; 
+      background: #22c55e; 
+      color: white; 
+      font-size: 35px; 
+      cursor: pointer; 
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3); 
+      transition: 0.3s; 
+    }
+
+    .add-btn:hover { 
+      transform: scale(1.1); 
+    }
+
+    .logout-btn { 
+      background: #ef444420; 
+      color: #ef4444; 
+      border: 1px solid #ef444440; 
+      padding: 8px 16px; 
+      border-radius: 10px; 
+      cursor: pointer; 
+      font-size: 14px; 
+    }
+    
+  </style>
+</head>
+<body>
+
+  <div class="sidebar">
+    <div class="logo">FinTrack</div>
+    <ul class="menu">
+      <li onclick="window.location.href='index.html'">Dashboard</li>
+      <li class="active">Transactions</li>
+      <li  onclick="window.location.href='budget.html'">Budget</li>
+      <li onclick="window.location.href='analytics.html'">Analytics</li>
+      <li onclick="window.location.href='settings.html'">Settings</li>
+    </ul>
+  </div>
+
+  <div class="main">
+    <div class="navbar">
+      <h1>Transactions</h1>
+      <div style="display:flex;align-items:center;gap:15px">
+        <span id="user-name" style="color:#94a3b8;font-size:14px"></span>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters">
+      <select id="filter-type" onchange="filterTransactions()">
+        <option value="all">All Types</option>
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+      </select>
+      <input type="month" id="filter-month" onchange="filterTransactions()">
+    </div>
+
+    <!-- Table -->
+    <div class="table-box">
+      <table>
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Description</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="transactions-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- + Button -->
+  <button class="add-btn" onclick="document.getElementById('modal').style.display='flex'">+</button>
+
+  <!-- MODAL -->
+  <div id="modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:999;justify-content:center;align-items:center;">
+    <div style="background:#1e293b;padding:30px;border-radius:20px;width:400px;">
+      <h2 style="margin-bottom:20px" id="modal-title">Add Transaction</h2>
+      <select id="m-type" style="width:100%;padding:10px;margin-bottom:12px;background:#0f172a;color:white;border:1px solid #334155;border-radius:10px">
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+      </select>
+      <input id="m-category" placeholder="Category" style="width:100%;padding:10px;margin-bottom:12px;background:#0f172a;color:white;border:1px solid #334155;border-radius:10px">
+      <input id="m-amount" type="number" placeholder="Amount ₹" style="width:100%;padding:10px;margin-bottom:12px;background:#0f172a;color:white;border:1px solid #334155;border-radius:10px">
+      <input id="m-description" placeholder="Description" style="width:100%;padding:10px;margin-bottom:12px;background:#0f172a;color:white;border:1px solid #334155;border-radius:10px">
+      <input id="m-date" type="date" style="width:100%;padding:10px;margin-bottom:20px;background:#0f172a;color:white;border:1px solid #334155;border-radius:10px">
+      <button onclick="saveTransaction()" style="width:100%;padding:12px;background:#22c55e;color:white;border:none;border-radius:10px;font-size:16px;cursor:pointer">Save</button>
+      <button onclick="closeModal()" style="width:100%;padding:12px;background:transparent;color:#94a3b8;border:none;margin-top:10px;cursor:pointer">Cancel</button>
+    </div>
+  </div>
+
+  <script>
+    const API = "http://localhost:8080";
+    let allTransactions = [];
+    let editId = null;
+
+    // User check
+    const user = JSON.parse(localStorage.getItem("user"));
+    if (!user) window.location.href = "login.html";
+    else document.getElementById("user-name").textContent = "👋 " + user.name;
+
+    function logout() {
+      localStorage.removeItem("user");
+      window.location.href = "login.html";
+    }
+
+    async function loadTransactions() {
+      const res = await fetch(`${API}/transactions`);
+      allTransactions = await res.json();
+      filterTransactions();
+    }
+
+    function filterTransactions() {
+      const type = document.getElementById("filter-type").value;
+      const month = document.getElementById("filter-month").value;
+
+      let filtered = allTransactions;
+
+      if (type !== "all") filtered = filtered.filter(t => t.type === type);
+      if (month) filtered = filtered.filter(t => t.date.startsWith(month));
+
+      renderTable(filtered);
+    }
+
+    function renderTable(data) {
+      const tbody = document.getElementById("transactions-body");
+      tbody.innerHTML = "";
+
+      if (data.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#94a3b8;padding:30px">Koi transaction nahi hai!</td></tr>`;
+        return;
+      }
+
+      data.forEach(t => {
+        const date = new Date(t.date).toLocaleDateString("en-IN");
+        tbody.innerHTML += `
+        <tr>
+          <td><span class="badge badge-${t.type}">${t.type}</span></td>
+          <td>${t.category}</td>
+          <td style="color:${t.type === 'income' ? '#22c55e' : '#ef4444'}">${t.type === 'income' ? '+' : '-'} ₹${t.amount}</td>
+          <td style="color:#94a3b8">${t.description || '-'}</td>
+          <td style="color:#94a3b8">${date}</td>
+          <td>
+            <button class="btn-edit" onclick="editTransaction(${t.id}, '${t.type}', '${t.category}', ${t.amount}, '${t.description}', '${t.date}')">✏️ Edit</button>
+            <button class="btn-delete" onclick="deleteTransaction(${t.id})">🗑 Delete</button>
+          </td>
+        </tr>`;
+      });
+    }
+
+    function editTransaction(id, type, category, amount, description, date) {
+      editId = id;
+      document.getElementById("modal-title").textContent = "Edit Transaction";
+      document.getElementById("m-type").value = type;
+      document.getElementById("m-category").value = category;
+      document.getElementById("m-amount").value = amount;
+      document.getElementById("m-description").value = description;
+      document.getElementById("m-date").value = date.split("T")[0];
+      document.getElementById("modal").style.display = "flex";
+    }
+
+    async function saveTransaction() {
+      const type = document.getElementById("m-type").value;
+      const category = document.getElementById("m-category").value;
+      const amount = document.getElementById("m-amount").value;
+      const description = document.getElementById("m-description").value;
+      const date = document.getElementById("m-date").value;
+
+      if (!category || !amount || !date) { alert("Sab fields bharo!"); return; }
+
+      if (editId) {
+        await fetch(`${API}/transactions/${editId}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ type, category, amount, description, date })
+        });
+        editId = null;
+      } else {
+        await fetch(`${API}/transactions`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ type, category, amount, description, date })
+        });
+      }
+
+      closeModal();
+      loadTransactions();
+    }
+
+    async function deleteTransaction(id) {
+      if (confirm("Delete karna chahte ho?")) {
+        await fetch(`${API}/transactions/${id}`, { method: "DELETE" });
+        loadTransactions();
+      }
+    }
+
+    function closeModal() {
+      editId = null;
+      document.getElementById("modal").style.display = "none";
+      document.getElementById("modal-title").textContent = "Add Transaction";
+      document.getElementById("m-category").value = "";
+      document.getElementById("m-amount").value = "";
+      document.getElementById("m-description").value = "";
+      document.getElementById("m-date").value = "";
+    }
+
+    loadTransactions();
+  </script>
+
+</body>
+</html>
